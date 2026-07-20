@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om Wanale | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a202c;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --secondary-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--text-color);
+            text-decoration: none;
+            letter-spacing: -0.05em;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* General Sections */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.25rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 0.6rem;
+            letter-spacing: -0.02em;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* About & Skills */
+        .about-split {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 4rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .skill-category h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            color: #475569;
+        }
+
+        /* Education & Experience Timeline style */
+        .edu-section {
+            background-color: var(--secondary-bg);
+        }
+
+        .timeline-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .timeline-meta {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .timeline-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Projects Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .tag {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .contact-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+
+        .contact-links a:hover {
+            color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Modifications */
+        @media (max-width: 768px) {
+            .about-split {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            .timeline-header {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Om<span>.</span></a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home / Hero Section -->
+        <section id="home" class="hero">
+            <h1>Hi, I'm <span>Om Wanale</span></h1>
+            <p>A Full-Stack Developer & Computer Engineering Student specializing in the MERN stack, smart automation tools, and professional web solutions.</p>
+            <a href="#projects" class="btn">View Featured Work</a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="section-inner">
+                <h2>About Me</h2>
+                <div class="about-split">
+                    <div class="about-text">
+                        <p>I am a final-year Computer Engineering student passionate about crafting clean, reliable, and high-performance digital architectures. My primary expertise lies within full-stack software systems, turning complex logic into seamless web applications.</p>
+                        <p>Beyond web applications, I have a strong foundation in hardware automation and electronics, specifically designing and tuning autonomous robotics. I also actively manage professional freelance client projects, providing robust custom web spaces for businesses.</p>
+                        <p>When I am not debugging code or assembling electronic setups, I challenge myself through drawing and painting, or stay energized on the badminton court.</p>
+                    </div>
+                    <div>
+                        <h2>Technical Arsenal</h2>
+                        <div class="skills-grid" style="margin-top: 1.5rem;">
+                            <div class="skill-category">
+                                <h4>Full Stack</h4>
+                                <ul class="skill-list">
+                                    <li>MongoDB</li>
+                                    <li>Express.js</li>
+                                    <li>React.js</li>
+                                    <li>Node.js</li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h4>Desktop & APIs</h4>
+                                <ul class="skill-list">
+                                    <li>Electron.js</li>
+                                    <li>REST APIs</li>
+                                    <li>LLM Integrations</li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h4>Hardware & Tech</h4>
+                                <ul class="skill-list">
+                                    <li>Arduino Architecture</li>
+                                    <li>Embedded C</li>
+                                    <li>Git / GitHub</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="edu-section">
+            <div class="section-inner">
+                <h2>Education</h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Bachelor of Engineering in Computer Engineering</div>
+                            <div class="timeline-meta">Dinesh College of Engineering and Technology</div>
+                        </div>
+                        <div class="timeline-date">Graduating 2026 | Vasai</div>
+                    </div>
+                    <p>Focusing on software development paradigms, database management systems, and advanced algorithm design.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-inner">
+                <h2>Featured Projects</h2>
+                <div class="grid">
+                    
+                    <!-- Project 1 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <h3>ClassynAI</h3>
+                            <p>An intelligent, automated examination and assessment system. Built as a desktop ecosystem to parse educational text data, convert documents dynamically via PDF-to-quiz utilities, and leverage advanced AI models for rapid assessment generation.</p>
+                            <div class="tags">
+                                <span class="tag">React.js</span>
+                                <span class="tag">Electron.js</span>
+                                <span class="tag">Node.js</span>
+                                <span class="tag">Grok API</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <h3>Autonomous Line-Following Robot</h3>
+                            <p>An autonomous hardware system designed to navigate intricate tracks, geometric shapes, and custom T-junction intersections smoothly. Developed precise sensor threshold analysis for absolute tracking reliability.</p>
+                            <div class="tags">
+                                <span class="tag">Arduino Nano</span>
+                                <span class="tag">IR Sensor Array</span>
+                                <span class="tag">L298N Driver</span>
+                                <span class="tag">C++</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="card">
+                        <div class="card-content">
+                            <h3>Freelance Web Architectures</h3>
+                            <p>Designed, deployed, and customized web production platforms tailored for professional clients, focusing on lightning-fast load times, responsive UI patterns, and strong brand presence.</p>
+                            <div class="tags">
+                                <span class="tag">UI/UX</span>
+                                <span class="tag">HTML5 & CSS3</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-inner">
+                <h2>Let's Collaborate</h2>
+                <p>Whether you want to build a product from scratch, talk full-stack architecture, or discuss freelance requirements, feel free to reach out.</p>
+                <div class="contact-links">
+                    <a href="mailto:your.email@example.com">Email</a>
+                    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                    <a href="https://github.com" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Om Wanale. Crafted with HTML5 & CSS3.</p>
+    </footer>
+
+</body>
+</html>
